@@ -306,6 +306,11 @@
    "no": 65,
    "title": "認識できない世界",
    "protected": true
+  },
+  {
+   "no": 66,
+   "title": "それはまるで悪意のような「本物の悪魔」",
+   "protected": true
   }
  ],
  "volumes": [
@@ -435,9 +440,10 @@
   },
   {
    "no": 12,
-   "summary": "第65話〜",
+   "summary": "第65話〜第66話",
    "episodes": [
-    65
+    65,
+    66
    ],
    "protected": true
   }
