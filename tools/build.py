@@ -58,6 +58,14 @@ def first_existing(base, exts, what):
     sys.exit(f"エラー: {what}が見つかりません: {base}.{exts[0]}")
 
 
+# 最新話のキャラが顔を出すアニメーション（work.json の work.peek）
+_pk = work.get("peek")
+PEEK_HTML = (f'<a class="ogre-peek" href="episode{_pk["episode"]}.html" aria-label="第{_pk["episode"]}話を読む（{e(_pk["alt"])}）">'
+             f'<span class="op-bubble"><span class="op-line">{e(_pk["line"])}</span><span class="op-go">最新話 第{_pk["episode"]}話 ▶</span></span>'
+             f'<span class="op-clip"><span class="op-mover"><img class="op-closed" src="{_pk["closed"]}" alt="">'
+             f'<img class="op-open" src="{_pk["open"]}" alt=""></span></span></a>') if _pk else ""
+
+
 def img(base):
     return first_existing(base, ("webp", "jpg", "png"), "画像")
 
@@ -177,7 +185,7 @@ def index_page():
     n_ep = len(episodes)
     return head(TITLE, site["description"], BASE, "website") + f'''<body class="top-page">
 <div class="jp-shell">
-<section class="jp-hero"><img src="{img("pages/" + work.get("hero_cover", "volume1-cover"))}" alt="{e(TITLE)} 第1巻表紙"><div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}</div></div></section>
+<section class="jp-hero"><img src="{img("pages/" + work.get("hero_cover", "volume1-cover"))}" alt="{e(TITLE)} 第1巻表紙"><div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}</div></div>{PEEK_HTML}</section>
 <section class="jp-info"><h1 class="jp-title">{TITLE_HTML}</h1><div class="jp-author">{e(work["author"])}</div><div class="jp-tags"><span>オリジナル漫画</span><span>全{n_ep}話</span><span>全{len(volumes)}巻</span><span>{e(work.get("status", "連載中"))}</span></div>
 <div class="jp-actions"><a class="jp-btn primary" href="episode1.html">第1話から読む</a><a class="jp-btn" href="episode{latest["no"]}.html">最新話から読む</a></div></section>
 <nav class="jp-tabs"><button class="jp-tab active" data-tab="episodes">話</button><button class="jp-tab" data-tab="comics">コミックス</button><button class="jp-tab" data-tab="info">作品情報</button></nav>

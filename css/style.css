@@ -748,3 +748,26 @@ a.char-cameo:hover{border-color:#18aaf5;background:#fff}
 .author-profile span,.author-profile strong{display:block}
 .author-profile span{color:#777;font-size:14px}
 .author-profile strong{font-size:24px;letter-spacing:.08em}
+/* 最新話のキャラ（フラミンゴ）がトップ画像の右下から顔を出す */
+.ogre-peek{position:absolute;right:0;bottom:0;width:230px;height:230px;display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ogre-peek:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.op-clip{position:absolute;inset:0;overflow:hidden}
+.op-mover{position:absolute;inset:0;display:block;transform:translateY(66%)}
+.op-mover img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.op-open{opacity:0}
+.op-bubble{position:absolute;right:66%;top:2px;z-index:2;display:block;width:max-content;white-space:nowrap;padding:9px 13px 8px;border:2.5px solid #111;border-radius:18px;background:#fff;color:#111;font-weight:900;line-height:1.35;opacity:0;transform:scale(.4);transform-origin:90% 90%;box-shadow:3px 3px 0 rgba(0,0,0,.35);pointer-events:none}
+.op-bubble::after{content:"";position:absolute;right:-12px;bottom:14px;border:8px solid transparent;border-left:14px solid #111;border-right:0}
+.op-line{display:block;font-size:15px;letter-spacing:.02em}
+.op-go{display:block;margin-top:3px;font-size:11px;color:#ef3b35}
+.ogre-peek.play .op-mover{animation:op-rise 6.4s ease-in-out both}
+.ogre-peek.play .op-closed{animation:op-closed 6.4s steps(1,end) both}
+.ogre-peek.play .op-open{animation:op-open 6.4s steps(1,end) both}
+.ogre-peek.play .op-bubble{animation:op-bubble 6.4s ease-out both}
+.ogre-peek.done .op-bubble{opacity:0}
+@keyframes op-rise{0%{transform:translateY(100%) rotate(0)}12%{transform:translateY(6%) rotate(0)}15%{transform:translateY(10%)}18%,24%{transform:translateY(10%) rotate(-4deg)}28%{transform:translateY(8%) rotate(2deg)}31%{transform:translateY(10%) rotate(0)}34%{transform:translateY(9%) translateX(-2px)}36%{transform:translateY(10%) translateX(2px)}38%,66%{transform:translateY(10%) translateX(0)}80%{transform:translateY(70%)}86%,100%{transform:translateY(66%)}}
+@keyframes op-closed{0%{opacity:1}31%{opacity:0}68%,100%{opacity:1}}
+@keyframes op-open{0%{opacity:0}31%{opacity:1}68%,100%{opacity:0}}
+@keyframes op-bubble{0%,31%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.08)}38%,64%{opacity:1;transform:scale(1)}69%,100%{opacity:0;transform:scale(.8)}}
+.op-mover{transform-origin:60% 100%}
+@media(max-width:600px){.ogre-peek{width:120px;height:120px}.op-bubble{right:64%;top:0;padding:5px 9px;border-radius:12px;border-width:2px}.op-bubble::after{bottom:10px}.op-line{font-size:11px}.op-go{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ogre-peek.play *{animation:none!important}}

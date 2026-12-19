@@ -16,7 +16,14 @@
     "summary": "6年前、「百鬼夜行」によって東京は壊滅的な被害を受けた。あの日、雷にうたれて電気魔法を使えるようになった雷子（らいこ）は、妹のグレーとともに、鬼を倒すDEMONキラーの道へ進む。DEMONキラー育成中学校の仲間と先生、DEMONキラー本部、そして鬼たち。いくつもの思惑が交差する、能力者たちの物語。",
     "title_break": "オーガ|キングダム",
     "catch_copy": "百鬼夜行のあの日から|戦いは続く",
-    "author_portrait_alt": "作者YUURI・SAKUの漫画風イラスト（月夜に、赤いマフラーの黒柴と、その背にとまるヒレンジャク）"
+    "author_portrait_alt": "作者YUURI・SAKUの漫画風イラスト（月夜に、赤いマフラーの黒柴と、その背にとまるヒレンジャク）",
+    "peek": {
+      "closed": "images/work/peek-flamingo-closed.webp",
+      "open": "images/work/peek-flamingo-open.webp",
+      "line": "動物愛護団体に訴えるぞ？",
+      "episode": 69,
+      "alt": "第69話のフラミンゴ"
+    }
   },
   "episodes": [
     {

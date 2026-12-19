@@ -87,3 +87,10 @@ setComicOrder('asc');
 if(location.hash==='#comics') openTab('comics',false);
 else if(location.hash==='#info') openTab('info',false);
 else openTab('episodes',false);
+
+// 最新話のキャラが顔を出す（読み込み時に1回）。止まったあとは押すと最新話へ
+(function () {
+  var pk = document.querySelector('.ogre-peek');
+  if (!pk) return;
+  setTimeout(function () { pk.classList.add('play'); }, 900);
+})();
