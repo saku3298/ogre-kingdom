@@ -313,6 +313,11 @@
     },
     {
       "no": 68,
+      "title": "東京魔境化シリーズ",
+      "protected": true
+    },
+    {
+      "no": 69,
       "title": "上野編プロローグ",
       "protected": true
     }
@@ -443,12 +448,13 @@
     },
     {
       "no": 12,
-      "summary": "第65話〜第68話",
+      "summary": "第65話〜第69話",
       "episodes": [
         65,
         66,
         67,
-        68
+        68,
+        69
       ],
       "protected": true
     }
