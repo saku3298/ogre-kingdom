@@ -61,7 +61,7 @@ def first_existing(base, exts, what):
 # 最新話のキャラが顔を出すアニメーション（work.json の work.peek）
 _pk = work.get("peek")
 PEEK_HTML = (f'<a class="ogre-peek" href="episode{_pk["episode"]}.html" aria-label="第{_pk["episode"]}話を読む（{e(_pk["alt"])}）">'
-             f'<span class="op-bubble"><span class="op-line">{e(_pk["line"])}</span><span class="op-go">最新話 第{_pk["episode"]}話 ▶</span></span>'
+             f'<span class="op-bubble"><span class="op-line">{e(_pk["line"])}</span><span class="op-go">{"最新話 " if _pk["episode"]==max(x["no"] for x in episodes) else ""}第{_pk["episode"]}話 ▶</span></span>'
              f'<span class="op-clip"><span class="op-mover"><img class="op-closed" src="{_pk["closed"]}" alt="">'
              f'<img class="op-open" src="{_pk["open"]}" alt=""></span></span></a>') if _pk else ""
 

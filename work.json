@@ -327,6 +327,11 @@
       "no": 69,
       "title": "上野編プロローグ",
       "protected": true
+    },
+    {
+      "no": 70,
+      "title": "魔境四天王",
+      "protected": true
     }
   ],
   "volumes": [
@@ -455,13 +460,14 @@
     },
     {
       "no": 12,
-      "summary": "第65話〜第69話",
+      "summary": "第65話〜第70話",
       "episodes": [
         65,
         66,
         67,
         68,
-        69
+        69,
+        70
       ],
       "protected": true
     }
